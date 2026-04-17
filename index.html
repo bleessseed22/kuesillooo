@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Quesillo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{transition:.3s;}
+body{margin:0;font-family:'Inter',sans-serif;background:#f7f5ef;}
+
+/* NAVBAR */
+.navbar{
+position:relative;
+display:flex;
+align-items:center;
+padding:15px 20px;
+background:#111;
+color:white;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+.menu-btn{cursor:pointer;font-size:20px;}
+.titulo{
+position:absolute;
+left:50%;
+transform:translateX(-50%);
+font-family:'Playfair Display';
+font-size:26px;
+letter-spacing:2px;
+}
+.right-section{
+margin-left:auto;
+display:flex;
+gap:15px;
+}
+
+/* BUSCADOR */
+#buscar{
+padding:10px 12px;
+border-radius:12px;
+border:none;
+background:#222;
+color:white;
+outline:none;
+box-shadow:inset 0 0 5px rgba(0,0,0,.5);
+}
+#buscar::placeholder{color:#aaa;}
+
+.servicios{
+background:#222;
+padding:6px 12px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* MENU */
+.menu{
+position:fixed;
+top:70px;
+left:15px;
+background:white;
+padding:10px;
+border-radius:12px;
+display:none;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+z-index:999;
+}
+.menu div{padding:8px;cursor:pointer;}
+.menu div:hover{background:#eee;}
+
+/* HERO PRO MAX 🔥 */
+.hero{
+width:100%;
+height:320px;
+background:
+radial-gradient(circle at 30% 40%, rgba(255,255,255,0.08), transparent 60%),
+radial-gradient(circle at 70% 60%, rgba(255,255,255,0.05), transparent 60%),
+linear-gradient(135deg,#0a0a0a,#2a2a2a);
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+/* efecto luz suave */
+.hero::before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+background:radial-gradient(circle,rgba(255,255,255,0.08),transparent 70%);
+top:-200px;
+left:-200px;
+filter:blur(60px);
+}
+
+/* SLIDES */
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+opacity:0;
+transform:translateX(100%);
+transition:.7s ease;
+}
+.slide.active{
+opacity:1;
+transform:translateX(0);
+}
+.slide.prev{
+transform:translateX(-100%);
+opacity:0;
+}
+
+/* TARJETA ULTRA PRO */
+.hero-content{
+display:flex;
+align-items:center;
+gap:40px;
+padding:25px;
+
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(12px);
+border-radius:22px;
+
+border:1px solid rgba(255,255,255,0.08);
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.5),
+inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+/* IMÁGENES */
+.hero-logo{
+width:320px;
+height:320px;
+object-fit:contain;
+
+/* glow elegante */
+filter:drop-shadow(0 0 10px rgba(255,255,255,0.15));
+}
+
+.ubicacion-img{
+width:1000px;
+height:1000px;
+}
+
+/* TEXTO */
+.hero-text h2{
+font-family:'Playfair Display';
+margin:0;
+font-size:32px;
+letter-spacing:1px;
+}
+
+.hero-text p{
+color:#ddd;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+padding:20px;
+}
+
+.producto{
+background:white;
+padding:15px;
+border-radius:18px;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+.producto:hover{
+transform:scale(1.05);
+box-shadow:0 12px 25px rgba(0,0,0,.15);
+}
+
+.producto img{
+width:100%;
+height:140px;
+object-fit:contain;
+background:#f4f4f4;
+border-radius:12px;
+}
+
+/* BOTONES */
+button{
+background:#111;
+color:white;
+border:none;
+padding:7px 14px;
+border-radius:12px;
+cursor:pointer;
+}
+button:hover{
+transform:scale(1.05);
+background:#000;
+}
+
+/* CANTIDAD */
+.cant{display:flex;gap:5px;}
+.cant input{width:45px;text-align:center;}
+
+/* CARRITO */
+#carrito{
+position:fixed;
+right:0;
+top:0;
+width:340px;
+height:100%;
+background:white;
+transform:translateX(100%);
+transition:.3s;
+padding:20px;
+overflow:auto;
+font-family:monospace;
+box-shadow:-10px 0 25px rgba(0,0,0,.3);
+}
+#carrito.active{transform:translateX(0);}
+
+#carrito input{
+width:100%;
+padding:12px;
+margin:8px 0;
+border-radius:12px;
+border:1px solid #ddd;
+background:#f9f9f9;
+}
+
+.ticket-line{
+border-top:1px dashed #ccc;
+margin:10px 0;
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:8px;
+}
+
+.carrito-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+background:black;
+color:white;
+padding:16px;
+border-radius:50%;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+.carrito-btn:hover{transform:scale(1.1);}
+
+.cerrar{color:red;cursor:pointer;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.hero-content{
+flex-direction:column;
+text-align:center;
+}
+.hero-logo,
+.ubicacion-img{
+width:200px;
+height:200px;
+}
+.grid{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:500px){
+.grid{grid-template-columns:1fr;}
+.titulo{font-size:20px;}
+}
+/* =========================
+   MODO PREMIUM REAL 🔥
+========================= */
+
+.navbar{
+background:rgba(0,0,0,.85) !important;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 50px rgba(0,0,0,.6);
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.titulo{
+font-size:30px !important;
+letter-spacing:3px;
+text-shadow:0 0 20px rgba(255,255,255,0.2);
+}
+
+#buscar{
+background:rgba(255,255,255,0.08) !important;
+border-radius:16px;
+backdrop-filter:blur(8px);
+}
+
+.servicios{
+background:linear-gradient(135deg,#000,#222) !important;
+box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+.hero{
+height:360px !important;
+background:
+radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1), transparent 60%),
+radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05), transparent 60%),
+linear-gradient(135deg,#000,#1a1a1a) !important;
+}
+
+.hero-content{
+background:rgba(255,255,255,0.05) !important;
+backdrop-filter:blur(16px);
+border-radius:28px;
+box-shadow:0 30px 80px rgba(0,0,0,.8);
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.hero-logo{
+filter:drop-shadow(0 0 25px rgba(255,255,255,0.3)) !important;
+}
+
+h2{
+font-family:'Playfair Display';
+font-size:26px;
+border-left:5px solid #000;
+padding-left:12px;
+}
+
+.producto{
+background:linear-gradient(180deg,#fff,#f1f1f1) !important;
+border-radius:22px;
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+position:relative;
+overflow:hidden;
+}
+
+.producto::before{
+content:"";
+position:absolute;
+top:-50%;
+left:-50%;
+width:200%;
+height:200%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.5),transparent);
+opacity:0;
+}
+
+.producto:hover::before{
+opacity:1;
+animation:shine 1s;
+}
+
+@keyframes shine{
+from{transform:translateX(-100%) rotate(25deg);}
+to{transform:translateX(100%) rotate(25deg);}
+}
+
+.producto:hover{
+transform:translateY(-10px) scale(1.05);
+box-shadow:0 30px 60px rgba(0,0,0,.25);
+}
+
+button{
+background:linear-gradient(135deg,#000,#222) !important;
+border-radius:14px;
+box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#carrito{
+background:linear-gradient(180deg,#ffffff,#f2f2f2) !important;
+box-shadow:-25px 0 60px rgba(0,0,0,.5);
+}
+
+.carrito-btn{
+background:linear-gradient(135deg,#000,#222) !important;
+box-shadow:0 15px 40px rgba(0,0,0,.7);
+}
+
+#carrito input{
+border-radius:14px;
+background:#fafafa;
+}
+/* HERO NIVEL APP PREMIUM */
+
+.hero{
+position:relative;
+height:420px;
+overflow:hidden;
+}
+
+.hero-bg{
+position:absolute;
+width:100%;
+height:100%;
+background:
+linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+url('https://i.pinimg.com/1200x/aa/b6/7e/aab67ee22f84fa401e100ce50d26b00b.jpg');
+background-size:cover;
+background-position:center;
+
+filter:blur(1px); /* leve, casi imperceptible */
+transform:scale(1.05);
+
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:40px;
+gap:40px;
+}
+
+.hero-left{
+max-width:500px;
+color:white;
+}
+
+.hero-title{
+font-family:'Playfair Display';
+font-size:48px;
+margin:0;
+letter-spacing:2px;
+}
+
+.hero-sub{
+font-size:18px;
+color:#ddd;
+margin:10px 0 20px;
+}
+
+.hero-badges{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.hero-badges span{
+background:rgba(255,255,255,0.1);
+padding:8px 14px;
+border-radius:20px;
+font-size:14px;
+backdrop-filter:blur(6px);
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.hero-logo{
+width:280px;
+filter:drop-shadow(0 0 25px rgba(255,255,255,0.3));
+}
+/* 🔥 ELIMINAR EFECTO CAJA Y FONDO HERO */
+.hero{
+background:#0a0a0a !important;
+}
+
+.hero::before{
+display:none !important;
+}
+
+.hero-content{
+padding:0 !important;
+background:transparent !important;
+backdrop-filter:none !important;
+border:none !important;
+box-shadow:none !important;
+}
+.hero{
+height:auto !important;
+min-height:500px;
+}
+.hero-content{
+flex-wrap:wrap !important;
+justify-content:center;
+}
+
+.ubicacion-img{
+width:700px !important;
+max-width:none !important;
+height:auto !important;
+flex-shrink:0 !important;
+}
+.hero{
+min-height:350px !important;
+padding:20px 0;
+display:flex;
+align-items:center;
+}
+.hero-logo{
+width:350px !important;
+max-width:none !important;
+height:auto !important;
+flex-shrink:0 !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+<div class="titulo">EL QUESILLO</div>
+
+<div class="right-section">
+<input id="buscar" placeholder="Buscar..." oninput="filtrar()">
+<div class="servicios" onclick="irA('alimentos')">Servicios</div>
+</div>
+</div>
+
+<div class="menu" id="menu">
+<div onclick="irA('alimentos')">Alimentos</div>
+<div onclick="irA('bebidas')">Bebidas</div>
+<div onclick="irA('limpieza')">Limpieza</div>
+</div>
+
+<div class="hero">
+<!-- FONDO PREMIUM -->
+<div class="hero-bg"></div>
+
+<div class="slide active">
+<div class="hero-content">
+
+<div class="hero-left">
+<h1 class="hero-title">El Quesillo</h1>
+<p class="hero-sub">“Somos más que una tienda, somos parte de tu día a día. En cada producto llevamos calidad, confianza y el compromiso de ofrecerte lo mejor para tu hogar.”</p>
+
+<div class="hero-badges">
+<span>⚡ Entrega rápida</span>
+<span>🛒 Productos seleccionados</span>
+<span>⭐ Calidad garantizada</span>
+</div>
+</div>
+
+<img src="logo_transparent.png" class="hero-logo">
+
+</div>
+</div>
+
+<div class="slide">
+<div class="hero-content">
+
+<div class="hero-left">
+<h1 class="hero-title">Ubicación</h1>
+<p class="hero-sub">Las Carboneras, Puerto Vallarta</p>
+
+<div class="hero-badges">
+<span>📍 Colonia Vista Bahía</span>
+<span>🚗 Fácil acceso</span>
+<span>🕒 Abierto todo el día</span>
+</div>
+</div>
+
+<img src="Captura de pantalla (3).png" class="hero-logo ubicacion-img">
+
+</div>
+</div>
+
+
+</div>
+
+<h2 id="alimentos">Alimentos</h2>
+<section id="grid-alimentos" class="grid"></section>
+
+<h2 id="bebidas">Bebidas</h2>
+<section id="grid-bebidas" class="grid"></section>
+
+<h2 id="limpieza">Limpieza</h2>
+<section id="grid-limpieza" class="grid"></section>
+
+<div class="carrito-btn" onclick="toggleCarrito()">🛒</div>
+
+<div id="carrito">
+<div class="cerrar" onclick="toggleCarrito()">❌</div>
+
+<h3 style="text-align:center;">🧾 TICKET</h3>
+
+<div class="ticket-line"></div>
+
+<input id="nombre" placeholder="Nombre">
+<input id="telefono" placeholder="Teléfono">
+<input id="direccion" placeholder="Dirección">
+
+<div class="ticket-line"></div>
+
+<div id="lista"></div>
+
+<div class="ticket-line"></div>
+
+<p>Subtotal: $<span id="sub">0</span></p>
+<p>Envío: $20</p>
+<p><b>Total: $<span id="total">0</span></b></p>
+
+<div class="ticket-line"></div>
+
+<button onclick="enviarWhats()">Enviar pedido</button>
+</div>
+
+<script>
+let carrito=[];
+
+/* TU JS ORIGINAL COMPLETO (SIN TOCAR) */
+
+const productos=[
+{n:"Crema",p:45,c:"alimentos",img:"crema.webp"},
+{n:"Sopa",p:15,c:"alimentos",img:"sopa.webp"},
+{n:"Pan",p:45,c:"alimentos",img:"pan.webp"},
+{n:"Manzanas",p:35,c:"alimentos",img:"manzana.webp"},
+
+{n:"Coca Cola",p:22,c:"bebidas",img:"coca.webp"},
+{n:"Jugo 1L",p:30,c:"bebidas",img:"jugo1.webp"},
+{n:"Jugo 2L",p:45,c:"bebidas",img:"jugo2.webp"},
+{n:"Leche",p:28,c:"bebidas",img:"leche.webp"},
+
+{n:"Fabuloso",p:95,c:"limpieza",img:"fabuloso.webp"},
+{n:"Pinol",p:60,c:"limpieza",img:"pinol.webp"},
+{n:"Fibras",p:12,c:"limpieza",img:"fibras.webp"}
+];
+
+productos.forEach((p,i)=>{
+document.getElementById("grid-"+p.c).innerHTML+=`
+<div class="producto">
+<img src="${p.img}">
+<h3>${p.n}</h3>
+<p>$${p.p}</p>
+
+<div class="cant">
+<button onclick="cant(${i},-1)">-</button>
+<input id="c${i}" value="1">
+<button onclick="cant(${i},1)">+</button>
+</div>
+
+<button onclick="add('${p.n}',${p.p},${i})">Agregar</button>
+</div>`;
+});
+
+function toggleMenu(){let m=document.getElementById("menu");m.style.display=m.style.display==="block"?"none":"block";}
+function irA(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+function toggleCarrito(){document.getElementById("carrito").classList.toggle("active");}
+function cant(i,v){let x=document.getElementById("c"+i);x.value=Math.max(1,(parseInt(x.value)||1)+v);}
+function add(n,p,i){let c=parseInt(document.getElementById("c"+i).value);let item=carrito.find(x=>x.n===n);if(item){item.c+=c;}else{carrito.push({n,p,c});}actualizar();}
+function cambiarCantidad(i,v){carrito[i].c+=v;if(carrito[i].c<=0){carrito.splice(i,1);}actualizar();}
+function eliminar(i){carrito.splice(i,1);actualizar();}
+function actualizar(){let sub=0,html="";carrito.forEach((x,i)=>{let t=x.p*x.c;sub+=t;html+=`<div class="item"><span>${x.n}</span><div><button onclick="cambiarCantidad(${i},-1)">-</button><span>${x.c}</span><button onclick="cambiarCantidad(${i},1)">+</button><button onclick="eliminar(${i})">❌</button></div><span>$${t}</span></div>`;});document.getElementById("lista").innerHTML=html;document.getElementById("sub").textContent=sub;document.getElementById("total").textContent=sub+20;}
+
+function filtrar(){
+let t=document.getElementById("buscar").value.toLowerCase();
+let secciones=["alimentos","bebidas","limpieza"];
+secciones.forEach(sec=>{
+let grid=document.getElementById("grid-"+sec);
+let items=grid.querySelectorAll(".producto");
+let visible=0;
+items.forEach(item=>{
+let nombre=item.querySelector("h3").textContent.toLowerCase();
+if(nombre.includes(t)){item.style.display="flex";visible++;}else{item.style.display="none";}
+});
+grid.previousElementSibling.style.display=visible>0?"block":"none";
+});
+}
+
+function generarFolio(){let f=localStorage.getItem("folio")||0;f=parseInt(f)+1;localStorage.setItem("folio",f);return f.toString().padStart(3,'0');}
+function enviarWhats(){
+let nombre=document.getElementById("nombre").value;
+let tel=document.getElementById("telefono").value;
+let dir=document.getElementById("direccion").value;
+let h=new Date().getHours();
+let saludo=h<12?"Buenos dias ☀️":h<19?"Buenas tardes 🌤️":"Buenas noches 🌙";
+let folio=generarFolio();
+let total=document.getElementById("total").textContent;
+let msg=`Hola amiguitos del youtu 👋\n${saludo}\n\n`;
+msg+=`📦 Folio: ${folio}\n`;
+msg+=`👤 Nombre: ${nombre}\n📞 Tel: ${tel}\n📍 Dir: ${dir}\n\n🧾 Pedido:\n`;
+carrito.forEach(x=>{msg+=`🔹 ${x.n} x${x.c}\n`;});
+msg+=`\n💰 Total: $${total}`;
+window.open("https://wa.me/528683542889?text="+encodeURIComponent(msg));
+}
+
+/* SLIDER */
+let index=0;
+let slides=document.querySelectorAll(".slide");
+
+function cambiarSlide(n){
+slides.forEach(s=>{
+s.classList.remove("active");
+s.classList.remove("prev");
+});
+slides[index].classList.add("prev");
+index=n;
+slides[index].classList.add("active");
+}
+
+setInterval(()=>{
+let next=(index+1)%slides.length;
+cambiarSlide(next);
+},5000);
+
+</script>
+
+</body>
+</html>
